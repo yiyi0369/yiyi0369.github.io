@@ -14,7 +14,7 @@ redirect_from:
       <p class="affiliation">University of Science and Technology of China</p>
       <h1 id="name">Yiming Wang <span lang="zh-Hans">王一鸣</span></h1>
       <p class="position">Graduate student, School of Information Science and Technology</p>
-      <p class="research-intro">I study how people and speech models perceive Mandarin tones. My research connects acoustic analysis with EEG, and I build tools that align speech recordings with incomplete transcripts.</p>
+      <p class="research-intro">I study how people and speech models perceive Mandarin tones. My research connects acoustic analysis with EEG. I also work on speech technology, building tools for speech analysis.</p>
       <div class="profile-links">
         <a class="contact-link" href="mailto:{{ site.author.email }}">Email me</a>
         <a href="{{ site.author.googlescholar }}">Google Scholar</a>
