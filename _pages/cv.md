@@ -37,6 +37,10 @@ redirect_from:
 
 {% include publication-list.html %}
 
+### Other publications
+
+- Yi Yang, **Yiming Wang**, ZhiQiang Tang, Jiahong Yuan. Automated Tone Transcription and Clustering with Tone2Vec. *Findings of ACL: EMNLP 2024*, 2054–2065. [doi: 10.18653/v1/2024.findings-emnlp.112](https://doi.org/10.18653/v1/2024.findings-emnlp.112)
+
 ## Technical Skills and Interests
 
 - **Languages:** English (fluent), Chinese (native)
