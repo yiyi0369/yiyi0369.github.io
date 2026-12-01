@@ -35,12 +35,7 @@ redirect_from:
 
 ## Publications
 
-{% for post in site.publications reversed %}
-  {% include archive-single-cv.html %}
-{% endfor %}
-
-- **Normalization of Deep Features and Contextual Information Processing with Wave2vec2.0**, Interspeech 2024 (In Submission)
-- **Automated Tone Transcription and Clustering with Tone2Vec**, Interspeech 2024 (In Submission)
+{% include publication-list.html %}
 
 ## Technical Skills and Interests
 

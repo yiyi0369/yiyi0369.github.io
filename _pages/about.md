@@ -12,3 +12,7 @@ I am a third year undergraduate student from [School of the Gifted Young](http:/
 
 # expeirence section
 - undergraduate student in School of Gifted Young,University of Science and Technology of China.
+
+## Publications
+
+{% include publication-list.html %}
