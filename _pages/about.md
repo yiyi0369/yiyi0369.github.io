@@ -22,14 +22,7 @@ redirect_from:
         <a href="https://github.com/{{ site.author.github }}">GitHub</a>
       </div>
     </div>
-    <div class="profile-plate">
-      <img class="portrait" src="{{ site.author.avatar | prepend: '/images/' | relative_url }}" alt="Yiming Wang" width="500" height="500" fetchpriority="high">
-      <figure class="tone-figure">
-        <figcaption>Mandarin citation tones</figcaption>
-        <img src="{{ '/images/mandarin-tones.png' | relative_url }}" width="840" height="114" alt="Schematic pitch contours: high and level for mā, rising for má, dipping for mǎ, and falling for mà.">
-        <div class="tone-labels" aria-hidden="true"><span>mā</span><span>má</span><span>mǎ</span><span>mà</span></div>
-      </figure>
-    </div>
+    <img class="portrait" src="{{ site.author.avatar | prepend: '/images/' | relative_url }}" alt="Yiming Wang" width="500" height="500" fetchpriority="high">
   </div>
 </section>
 <section class="shell home-publications" aria-labelledby="publications">
