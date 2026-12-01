@@ -1,8 +1,10 @@
 ---
-layout: archive
-title: "Publications"
+layout: academic
+title: Publications
 permalink: /publications/
-author_profile: true
+description: First-author and co-first-author publications by Yiming Wang.
 ---
 
-{% include publication-list.html %}
+First- and co-first-authored papers.
+
+{% include publication-list.html heading="h2" %}

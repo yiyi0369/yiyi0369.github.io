@@ -1,22 +1,40 @@
 {% assign publications = site.publications | sort: "sort_date" | reverse %}
-<ol class="publication-list">
+{% assign previous_year = "" %}
+{% assign heading = include.heading | default: "h3" %}
+<ol class="publication-list" role="list">
   {% for publication in publications %}
-    <li>
-      <p>
-        {% for author in publication.authors -%}
-          {%- if author == site.author.name -%}
-            <strong>{{ author | escape }}</strong>
-          {%- else -%}
-            {{ author | escape }}
-          {%- endif -%}
-          {%- unless forloop.last %}, {% endunless -%}
-        {%- endfor %}.
-        {{ publication.title | escape }}.
-        <em>{{ publication.venue | escape }}</em>{% if publication.pages %}, {{ publication.pages }}{% endif %}{% if publication.status %} ({{ publication.status }}){% endif %}.
-        {% if publication.equal_contribution %}<em>Co-first author.</em>{% endif %}
-        {% if publication.doi %}<a href="https://doi.org/{{ publication.doi }}">doi: {{ publication.doi }}</a>{% endif %}
-        {% for link in publication.links %}<a href="{{ link.url | escape }}">{{ link.label | escape }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}
-      </p>
+    {% assign year = publication.sort_date | slice: 0, 4 %}
+    <li class="publication-entry">
+      {% if year != previous_year %}
+        <span class="publication-year">{{ year }}</span>
+      {% endif %}
+      <div class="publication-details">
+        <p class="publication-venue">
+          {{ publication.venue | escape }}{% if publication.pages %}, pp. {{ publication.pages | escape }}{% endif %}
+          {% if publication.status %}<span class="publication-status"> · {{ publication.status | escape }}</span>{% endif %}
+        </p>
+        <{{ heading }} class="publication-title">{{ publication.title | escape }}</{{ heading }}>
+        <p class="publication-authors">
+          {% for author in publication.authors -%}
+            {%- if author == site.author.name -%}
+              <strong>{{ author | escape }}</strong>
+            {%- else -%}
+              {{ author | escape }}
+            {%- endif -%}
+            {%- unless forloop.last %}, {% endunless -%}
+          {%- endfor %}
+          {% if publication.equal_contribution %}<em class="publication-credit">(Co-first author)</em>{% endif %}
+        </p>
+        {% if publication.doi or publication.links %}
+          <div class="publication-links">
+            {% if publication.doi %}<a href="https://doi.org/{{ publication.doi | escape }}">DOI {{ publication.doi | escape }}</a>{% endif %}
+            {% for link in publication.links %}
+              <a href="{{ link.url | escape }}" aria-label="{{ link.label | escape }} for {{ publication.title | escape }}">{{ link.label | escape }}</a>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
     </li>
+    {% assign previous_year = year %}
   {% endfor %}
 </ol>
